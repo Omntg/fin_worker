@@ -1,0 +1,8 @@
+-- DİKKAT: Bu komutlar tabloların içini BOŞALTIR!
+-- Temiz bir başlangıç için kullanıyoruz.
+
+TRUNCATE TABLE market_data_1d;
+TRUNCATE TABLE market_data_4h;
+-- Financials tablosunu silmeye gerek yok çünkü o ayrı kaynaktan (Temel_Veri.py) geldi ve doğruydu.
+-- Ama temiz olsun dersen:
+-- TRUNCATE TABLE financials;

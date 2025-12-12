@@ -1,0 +1,7 @@
+secrets.json
+*.csv
+__pycache__/
+.venv/
+debug.html
+.vscode/
+.idea/

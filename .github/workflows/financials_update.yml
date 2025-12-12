@@ -1,0 +1,49 @@
+name: Quarterly Financials Update
+
+on:
+  schedule:
+    # Saat 20:00 UTC (23:00 TSİ)
+    
+    # Q1 (1Ç): 10-21 Mayıs
+    - cron: '0 20 10-21 5 *'
+    
+    # Q2 (2Ç): 10-21 Ağustos
+    - cron: '0 20 10-21 8 *'
+    
+    # Q3 (3Ç): 10-21 Kasım
+    - cron: '0 20 10-21 11 *'
+    
+    # Q4 (Yıllık - Erken): 15-29 Şubat
+    - cron: '0 20 15-29 2 *'
+    
+    # Q4 (Yıllık - Geç): 1-31 Mart
+    - cron: '0 20 1-31 3 *'
+    
+    # Q4 (Sigorta): 1 Nisan
+    - cron: '0 20 1 4 *'
+
+  workflow_dispatch: # Manuel tetikleme
+
+jobs:
+  update-financials:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas isyatirimhisse supabase numpy openpyxl
+
+    - name: Run Financial Data Update
+      env:
+        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      run: python financials_runner.py
