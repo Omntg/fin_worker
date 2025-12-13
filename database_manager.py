@@ -27,8 +27,10 @@ def get_supabase_client() -> Client:
             raise ValueError("❌ SUPABASE_URL or SUPABASE_KEY is missing. Set them in ENV or secrets.json.")
 
         # Temizlik (Whitespace/Newline)
-        url = url.strip()
-        key = key.strip()
+        if url:
+            url = url.strip().replace('\n', '').replace('\r', '')
+        if key:
+            key = key.strip().replace('\n', '').replace('\r', '')
 
         # 3. Create Client
         supabase: Client = create_client(url, key)
