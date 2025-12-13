@@ -54,7 +54,7 @@ def fetch_data():
             headers = {'User-Agent': 'Mozilla/5.0'}
             resp = requests.get("https://www.tradingview.com/", headers=headers, cookies=cookies, timeout=10)
             # Regex düzeltmesi: Üçlü tırnak kullanımı
-            match = re.search(r"['"]auth_token['"]\s*:\s*['"](.*?)['"]", resp.text)
+            match = re.search(r"""['"]auth_token['"]\s*:\s*['"](.*?)['"]""", resp.text)
             if match:
                 tv.token = match.group(1)
                 print("🔓 Authenticated Mod (Token Alındı).")
